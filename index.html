@@ -784,7 +784,7 @@ body.portal-suction-exit #app,body.portal-suction-exit #hdr,body.portal-suction-
   <section class="mobile-queue"><h3>Очередь релиза</h3><ol id="mobileQueue"></ol></section>
 </dialog>
 
-<script src="lyrics.js"></script>
+<script src="lyrics.js?v=20261211"></script>
 <script src="Links.js?v=20261127-2"></script>
 <script>
 /* =====================================================================
@@ -802,6 +802,7 @@ const ARTISTS = {
 
 // type: album | ep | single
 const RELEASES = [
+  {id:"lija-convolutions", artist:"lija", with:["someone"], title:"Convolutions", type:"single", date:"2026-12-11", cover:"images/convolutions.jpg", count:1, highlight:false, official:true, directLinksOnly:true},
   {id:"lija-1", artist:"lija", with:["someone"], title:"Последнее лето", type:"album", date:"2024-10-28", cover:"images/01-poslednee-leto.webp", count:8, highlight:false, official:true},
   {id:"lija-9", artist:"lija", with:["someone"], title:"LAZER VOVA 2", type:"single", date:"2024-11-29", cover:"images/02-lazer-vova-2.webp", count:1, highlight:false, official:true},
   {id:"lija-2", artist:"lija", with:["someone"], title:"NEW WAY 2", type:"album", date:"2025-01-06", cover:"images/03-new-way-2.webp", count:7, highlight:false, official:true},
@@ -840,6 +841,7 @@ const RELEASES = [
 
 // feat: массив id других артистов (необязательно)
 const TRACKS = [
+  {id:"auto-lija-convolutions", release:"lija-convolutions", n:1, title:"Convolutions", dur:"2:04", audio:"", lyrics:""},
   {id:"auto-lija-wings", release:"lija-wings", n:1, title:"Wings", dur:"2:46", audio:"", lyrics:""},
   {id:"auto-lija-llb-gang", release:"lija-llb-gang", n:1, title:"LLB GANG", dur:"1:36", audio:"", lyrics:""},
   {id:"aki-dm-01", release:"aki-dm", n:1, title:"ministrerstwo dripchik", dur:"", audio:"", lyrics:""},
@@ -1004,6 +1006,7 @@ RELEASES.forEach(r=>{ if(r.type==="single" && !TRACKS.some(t=>t.release===r.id))
 
 // Подключённые MP3 из архива «все треки.zip»: 71 файл. Обложки не изменены.
 const AUDIO_FILES = {
+  "auto-lija-convolutions": "audio/convolutions.mp3",
   "auto-lija-wings": "audio/wings.mp3",
   "auto-lija-llb-gang": "audio/llb-gang.mp3",
   "lija-7-12": "audio/01.mp3",
