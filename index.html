@@ -784,7 +784,7 @@ body.portal-suction-exit #app,body.portal-suction-exit #hdr,body.portal-suction-
   <section class="mobile-queue"><h3>Очередь релиза</h3><ol id="mobileQueue"></ol></section>
 </dialog>
 
-<script src="lyrics.js?v=20261211"></script>
+<script src="lyrics.js?v=20261218"></script>
 <script src="Links.js?v=20261127-2"></script>
 <script>
 /* =====================================================================
@@ -1296,10 +1296,12 @@ function timeline(rels){
 // Дата берётся из RELEASES; будущие релизы заранее на главной НЕ показываются.
 // Сравниваем местные календарные даты — без ошибок с часовыми поясами UTC.
 function freshReleases(){
+  const instant=Date.now();
   const now=new Date();
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
   const day=24*60*60*1000;
   return RELEASES.filter(r=>{
+    if(r.publishAt) return instant>=r.publishAt && instant<r.publishAt+7*day;
     if(!r.official&&r.type==="single") return false;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")) return false;
     const [y,m,d]=r.date.split("-").map(Number);
@@ -1958,6 +1960,7 @@ function renderMobilePlayer(){
 // Поиск использует тот же каталог, который доступен через страницы артистов.
 const catalogDialog=$("#catalogDialog"), catalogInput=$("#catalogInput");
 const normalizeCatalog=s=>s.toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+function buildCatalog(){
 const catalogGroups=[
   ["Артисты",Object.entries(ARTISTS).map(([id,artist])=>({path:"artist/"+id,title:artist.name}))],
   ["Релизы",RELEASES.map(r=>({path:"release/"+r.id,title:r.title,detail:names(relArtists(r))}))],
@@ -1969,6 +1972,9 @@ for(const [,entries] of catalogGroups){
     item.searchText=normalizeCatalog(item.title+" "+(item.detail||""));
   }
 }
+return catalogGroups;
+}
+let catalogGroups=buildCatalog();
 function searchCatalog(raw){
   const query=normalizeCatalog(raw);
   const words=query.split(" ");
@@ -2034,6 +2040,28 @@ $("#catalogResults").addEventListener("click",event=>{if(event.target.closest("a
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 })();
 
+// Midnight in Moscow, independent of the listener's time zone.
+const newEraStart=Date.parse("2026-12-18T00:00:00+03:00");
+const newEraEnd=newEraStart+7*86400000;
+let newEraTimer;
+function syncNewEra(){
+  clearTimeout(newEraTimer);
+  const now=Date.now();
+  if(now>=newEraStart && !rById("lija-new-era")){
+    RELEASES.unshift({id:"lija-new-era",artist:"lija",with:["someone"],title:"NEW ERA",type:"single",date:"2026-12-18",publishAt:newEraStart,cover:"images/new-era.jpg",count:1,highlight:false,official:true,directLinksOnly:true});
+    TRACKS.unshift({id:"auto-lija-new-era",release:"lija-new-era",n:1,title:"NEW ERA",dur:"1:36",audio:"audio/new-era.mp3",lyrics:""});
+    catalogGroups=buildCatalog();
+    if(catalogDialog.open)renderCatalog();
+    if(!firstPaint)go();
+  }else if(now>=newEraEnd && app.querySelector('.new-release[href="#/release/lija-new-era"]')){
+    go();
+  }
+  const next=now<newEraStart?newEraStart:newEraEnd;
+  if(now<next)newEraTimer=setTimeout(syncNewEra,Math.min(next-Date.now(),2147483647));
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncNewEra()});
+window.addEventListener("pageshow",syncNewEra);
+syncNewEra();
 go();
 </script>
 </body>
