@@ -487,6 +487,12 @@ html { scroll-behavior:smooth; }
 }
 .rift-teaser:hover .rift-core{transform:scale(calc(var(--rift-grow) * 1.10))}
 .rift-core .rift-svg{width:100%;height:100%}
+/* NEW ERA SCARLET */
+.rift-teaser:is([data-rift-stage="3"],[data-rift-stage="4"]) :is(.rift-lip-outer,.rift-mouth,.rift-undershine,.rift-shards,.rift-energy,.rift-halo){display:none}
+.rift-teaser:is([data-rift-stage="3"],[data-rift-stage="4"]) .rift-fractures{opacity:.42}
+.rift-scarlet{pointer-events:none;position:absolute;inset:0;display:grid;place-items:center}
+.rift-scarlet>*{position:absolute;height:98%;width:auto;aspect-ratio:1;mask-image:radial-gradient(circle,#000 54%,transparent 72%)}
+.rift-teaser[data-rift-stage="4"] .rift-release-art.scarlet-cover{left:77%;top:75%;width:26%}
 .rift-teaser .rift-fractures{
   position:absolute;z-index:0;top:4%;left:50%;width:min(1020px,104vw);
   height:88%;transform:translateX(-50%);overflow:visible;
@@ -532,7 +538,7 @@ html { scroll-behavior:smooth; }
 .rift-teaser[data-rift-stage="4"]{cursor:pointer}
 .rift-teaser[data-rift-stage="4"]:focus-visible{outline:2px solid #ff4059;outline-offset:3px;border-radius:18px}
 .rift-teaser[data-rift-stage="4"] .rift-core{filter:drop-shadow(0 0 15px rgba(255,13,45,.5))}
-.rift-teaser[data-rift-stage="4"]:hover .rift-core{transform:scale(calc(var(--rift-grow) * 1.22))}
+.rift-teaser[data-rift-stage="4"]:hover .rift-core{transform:scale(calc(var(--rift-grow) * 1.07))}
 .rift-teaser[data-rift-stage="4"] .rift-seal{font-size:10px;color:#ff8c99;text-shadow:0 0 16px #e50935}
 .rift-caption{display:contents}
 .rift-release-art,.rift-release-label{display:none}
@@ -546,7 +552,8 @@ html { scroll-behavior:smooth; }
   box-shadow:0 0 12px #ed304f,0 0 24px rgba(237,48,79,.45);
 }
 .rift-release-art img{display:block;width:100%;height:100%;object-fit:contain}
-.rift-teaser[data-rift-stage="4"] .rift-caption{
+.rift-teaser[data-rift-stage="3"]{padding-bottom:22px}
+.rift-teaser:is([data-rift-stage="3"],[data-rift-stage="4"]) .rift-caption{
   position:absolute;bottom:14px;inset-inline:0;z-index:3;
   display:grid;justify-items:center;gap:6px;text-align:center;
 }
@@ -562,18 +569,66 @@ body.portal-world footer{border-color:rgba(255,49,74,.16)}
 body.portal-world main{max-width:none;padding:0;min-height:82svh}
 .portal-realm{
   min-height:calc(100svh - var(--hdr));position:relative;overflow:hidden;isolation:isolate;color:#fff1ee;
-  background:
-    linear-gradient(180deg,transparent 31%,#62000955 69%,#140003 100%),
-    radial-gradient(ellipse at 43% 12%,#ff2519 0%,#ed0b12 37%,#b20014 73%,#540008 100%);
+  background:#100005;
+}
+.portal-city{
+  position:fixed;z-index:-2;pointer-events:none;top:var(--hdr);left:0;width:100%;aspect-ratio:1;
+  background:url("images/portal-city.png") center/contain no-repeat;
+  mask-image:linear-gradient(#000 52%,transparent 99%);
+}
+.portal-city svg{position:absolute;inset:0;width:100%;height:100%}
+.portal-city::before,.portal-city::after{content:"";position:absolute;inset:0}
+.portal-city::before{
+  background:radial-gradient(ellipse 52% 23% at 29% 18%,#ff1500cf,transparent),
+    linear-gradient(180deg,transparent 23%,#21000391 47%,#130003af);
+}
+.portal-city::after{
+  inset:19% -16% 40%;
+  background:radial-gradient(ellipse 32% 11% at 24% 43%,#ff583b80,transparent),
+    radial-gradient(ellipse 40% 14% at 76% 32%,#ff795677,transparent),
+    radial-gradient(ellipse 46% 12% at 50% 62%,#ff210e75,transparent);
+}
+.city-bolt{fill:none;stroke:#fff5cb;stroke-width:3.3;stroke-linejoin:round;stroke-linecap:round;
+  filter:drop-shadow(0 0 3px #ffdb70) drop-shadow(0 0 10px #ffbd88);opacity:.48}
+.city-bolt path+path{stroke-width:1.9;opacity:.86}
+.city-bolt:nth-of-type(2){--lag:-3.2s}
+.city-bolt:nth-of-type(3){--lag:-1.6s}
+.city-sky{position:absolute;inset:0;background:radial-gradient(ellipse 20% 14% at 76% 14%,#ffb75988,transparent);opacity:.12}
+.city-motion{display:none}
+@media(max-width:680px){
+  .portal-city{width:142%;left:-21%}
+  .portal-city::before{background:linear-gradient(180deg,#ff10003b 9%,#ff100093 25%,#200003a8 42%,#13000380)}
+}
+.portal-city::after{animation:cityMist 5s ease-in-out infinite alternate}
+.city-bolt{animation:cityStrike 4.8s linear var(--lag,0s) infinite}
+.city-bolt path{stroke-dasharray:105 32 12 26;animation:cityArc 1.15s linear infinite}
+.city-bolt path+path{animation-duration:1.65s}
+.city-sky{animation:cityLight 4.8s linear infinite}
+@media(prefers-reduced-motion:reduce){
+  .portal-realm .portal-space{padding-top:max(56px,7vw)}
+  .city-motion{display:block;position:absolute;right:12px;top:10px;z-index:2;background:#200006df;color:#fff;border:1px solid #ff9083;border-radius:20px;padding:7px 12px;font:600 12px var(--body);cursor:pointer}
+  .portal-realm:not(.motion-on) :is(.city-bolt,.city-sky,.city-bolt path),
+  .portal-realm:not(.motion-on) .portal-city::after{animation:none;stroke-dasharray:none}
+}
+@keyframes cityArc{to{stroke-dashoffset:-175}}
+@keyframes cityMist{from{transform:translate(-12%,-14%);opacity:.55}to{transform:translate(13%,-5%);opacity:1}}
+@keyframes cityLight{0%,12%,100%{opacity:.08}3%{opacity:.94}7%{opacity:.45}}
+@keyframes cityStrike{
+  0%,100%{opacity:.55}
+  3%{opacity:1;stroke-width:5}
+  12%{opacity:.87}
+  35%{opacity:.27}
+  65%{opacity:.48}
+  90%{opacity:.25}
 }
 .portal-realm::before,.portal-realm::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .portal-realm::before{
-  inset:-4%;opacity:.72;
+  inset:-4%;opacity:.08;
   background:linear-gradient(101deg,#0e0005 0%,#5f000a 17%,#f91b18 44%,#78000b 69%,#210008 100%);
   clip-path:polygon(0 10%,38% 12%,38% 13%,100% 9%,100% 15%,76% 17%,76% 16%,0 19%,0 34%,100% 29%,100% 31%,61% 34%,61% 36%,0 39%,0 57%,76% 54%,76% 53%,100% 52%,100% 59%,47% 61%,47% 63%,0 64%,0 83%,100% 77%,100% 80%,54% 83%,54% 86%,0 89%);
 }
 .portal-realm::after{
-  opacity:.56;mix-blend-mode:overlay;
+  opacity:.26;mix-blend-mode:overlay;
   background-image:repeating-linear-gradient(0deg,#0a0003 0 1px,transparent 1px 5px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.57' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.78'/%3E%3C/svg%3E");
 }
 .portal-space{max-width:1120px;margin:auto;padding:clamp(35px,7vw,90px) 24px 110px;position:relative}
@@ -591,7 +646,34 @@ body.portal-world main{max-width:none;padding:0;min-height:82svh}
 .portal-card p{color:#e6bac0;line-height:1.75;text-shadow:1px 0 #8d1225}
 .portal-back{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 22px;border:1px solid #bb4957;border-radius:99px;color:#ffdce1;text-shadow:1px 0 #8d1225;transition:background .3s,transform .3s}
 .portal-back:hover{background:rgba(255,41,77,.14);transform:translateX(-4px)}
-.portal-note{font-size:12px;color:#966c73;margin-top:18px}
+.portal-tracks{margin-top:32px;padding:clamp(16px,3vw,36px);background:#160005df;border:1px solid #ff645465;border-radius:14px}
+.portal-tracks h2{display:flex;align-items:center;justify-content:space-between;font:750 clamp(20px,3vw,30px) var(--display);margin-bottom:14px}
+.portal-tracks h2 span,.pt-number,.pt-time{font:500 13px var(--body);font-variant-numeric:tabular-nums;color:#f79898}
+.portal-tracks .pt-link{grid-column:3/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.portal-tracks .pt-link small{font-weight:400}
+.portal-song{background:#160005e3;border:1px solid #ff756488;border-radius:14px;padding:clamp(16px,3vw,36px);--mut:#e5babc}
+.portal-song .portal-back{margin-top:0}
+.portal-song .t-page{padding-top:26px}
+.portal-song .t-page>div{min-width:0}
+.portal-song .lyrics{margin-top:24px;color:#fff4f1;overflow-wrap:anywhere}
+.portal-song .lyrics .sec{color:#ff998b}
+#app .portal-song .lyrics .fx-in{animation:none;opacity:1;transform:none}
+@media(max-width:860px){.portal-song .t-art{max-width:180px}}
+.portal-tracks ol{list-style:none;padding:0;margin:0}
+.portal-tracks li{display:grid;grid-template-columns:24px 42px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #ff9a9826}
+.portal-tracks .d-play{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ff4138;color:#180003}
+.portal-tracks .d-play svg{width:23px;height:23px}
+.portal-tracks .d-play:disabled{background:#ff888817;color:#a86a70;cursor:default}
+.portal-tracks .d-play:enabled:hover,.portal-tracks .playing{background:#ff9281;box-shadow:0 0 16px #f3243480}
+.portal-tracks strong,.portal-tracks a{font:650 16px/1.35 var(--body);overflow-wrap:anywhere}
+.portal-tracks a:hover{text-decoration:underline}
+.portal-tracks small{display:block;color:#dbacae;font:400 14px/1.4 var(--body);margin-top:3px}
+@media(max-width:540px){
+  .portal-tracks li{grid-template-columns:18px 36px minmax(0,1fr) auto;gap:8px}
+  .portal-tracks .d-play{width:36px;height:36px}
+  .portal-tracks small{font-size:12px}
+  .portal-tracks strong,.portal-tracks a{font-size:14px}
+}
 /* Full-screen tear: two jagged halves, red void, and flash. */
 .portal-transition{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:all;isolation:isolate;background:#070001}
 .portal-transition .portal-void{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#ff3857 0%,#ba0a2b 15%,#42000e 44%,#070001 78%);animation:portalVoid 1.45s ease-out both}
@@ -784,7 +866,7 @@ body.portal-suction-exit #app,body.portal-suction-exit #hdr,body.portal-suction-
   <section class="mobile-queue"><h3>Очередь релиза</h3><ol id="mobileQueue"></ol></section>
 </dialog>
 
-<script src="lyrics.js?v=20261218"></script>
+<script src="lyrics.js?v=20261225-7"></script>
 <script src="Links.js?v=20261127-2"></script>
 <script>
 /* =====================================================================
@@ -1220,9 +1302,9 @@ const relHue = r=>ARTISTS[r.artist].hue + (r.title.length*7)%50;
 const hexRgb = h=>{h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.substr(i,2),16)).join(",")};
 const accOf = id=>(ARTISTS[id]&&ARTISTS[id].accent)||DEFAULT_ACC;
 
-function cover(r,{vt=false,named=false}={}){
+function cover(r,{vt=false,named=false,eager=false}={}){
   const bg = `${named?"view-transition-name:cover;":""}background:${grad(relHue(r))}`;
-  const img = r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}" loading="lazy" decoding="async" onerror="this.remove()">`:"";
+  const img = r.cover?`<img src="${esc(r.cover)}" alt="${esc(r.title)}" loading="${eager?"eager":"lazy"}" decoding="${eager?"sync":"async"}" onerror="this.remove()">`:"";
   return `<div class="cover tilt"${vt?" data-vt":""} style="${bg}">${r.cover?img:esc(r.title)}</div>`;
 }
 const credits = ids=>`<span class="who">${ids.map(a=>`<a href="#/artist/${a}">${esc(ARTISTS[a].name)}</a>`).join(", ")}</span>`;
@@ -1231,7 +1313,7 @@ function prod(r){
   return id?` <span class="prod">· prod. <a href="#/artist/${esc(id)}">${esc(ARTISTS[id].name)}</a></span>`:"";
 }
 const relArtists = r=>[r.artist,...(r.with||[])];
-const trackArtists = t=>{const r=rById(t.release);return [...new Set([r.artist,...(r.with||[]),...(t.feat||[])])]};
+const trackArtists = t=>{if(t.artists)return t.artists;const r=rById(t.release);return [...new Set([r.artist,...(r.with||[]),...(t.feat||[])])]};
 const names = ids=>ids.map(a=>ARTISTS[a].name).join(", ");
 const trackAudio = t=>{const b=t.same?tById(t.same):null;return t.audio||(b&&b.audio)||""};
 const toSec = s=>{const m=/^(\d+):(\d+)$/.exec(s||"");return m?+m[1]*60+ +m[2]:0};
@@ -1332,7 +1414,7 @@ function latestReleaseBanner(){
 }
 
 
-// Автоматическая смена стадий по календарю Стокгольма (без публикации новых файлов).
+// Автоматическая смена стадий по московскому календарю.
 // Этап 0 до 27 ноября, этапы 1–3 и финал 25 декабря 2026.
 const RIFT_PHASES = [
   {date:"2026-11-27",stage:1},
@@ -1340,9 +1422,15 @@ const RIFT_PHASES = [
   {date:"2026-12-18",stage:3},
   {date:"2026-12-25",stage:4}
 ];
+// Семь суток с полуночи 25 декабря по Москве.
+const albumStart=Date.parse("2026-12-25T00:00:00+03:00");
+const portalEnd=albumStart+7*86400000;
 function riftStage(){
+  if(Date.now()>=portalEnd)return 0;
+  // При открытии HTML с диска разлом уже открыт. На хостинге действует расписание.
+  if(location.protocol==="file:")return 4;
   // Use date parts explicitly; some browsers localize punctuation differently.
-  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
   const v=Object.fromEntries(parts.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));
   const today=`${v.year}-${v.month}-${v.day}`;
   return RIFT_PHASES.reduce((stage,p)=>today>=p.date?p.stage:stage,0);
@@ -1350,11 +1438,12 @@ function riftStage(){
 function syncRiftStage(){
   const el=document.querySelector(".rift-teaser");
   if(!el)return;
-  const stage=PORTAL_PREVIEW?4:riftStage();
+  const stage=riftStage();
   if(el.dataset.riftStage===String(stage))return;
   el.dataset.riftStage=String(stage);
   const seal=el.querySelector(".rift-seal");
   if(seal)seal.textContent=portalUnlocked()?"ВОЙТИ В РАЗЛОМ":"НЕ ОТКРЫВАТЬ";
+  el.querySelector(".rift-scarlet").innerHTML=scarletRift(stage);
   el.querySelector(".rift-release-art").innerHTML=riftCover();
   el.setAttribute("role",portalUnlocked()?"button":"img");
   el.setAttribute("aria-label",portalUnlocked()?"Новый релиз. Войти в разлом":"Запечатанная красная аномалия, вход закрыт");
@@ -1364,29 +1453,112 @@ function syncRiftStage(){
 setInterval(syncRiftStage,30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncRiftStage()});
 
-// Demo exists only in the separate local preview file, never in the production file.
-const PORTAL_PREVIEW = false;
-const PORTAL_ALBUM = { title:"NEW ERA BITCH", artists:["lija","aki","someone"], cover:"images/portal-album-cover.jpg" };
-function portalUnlocked(){return PORTAL_PREVIEW || riftStage()>=4;}
+const PORTAL_ALBUM = { id:"portal-new-era", publishAt:albumStart, type:"album", date:"2026-12-25", official:true, directLinksOnly:true, title:"NEW ERA", artists:["lija","aki","someone"], cover:"images/portal-new-era.png" };
+function scarletRift(stage){
+  if(stage<3)return "";
+  const base="images/scarlet-"+stage;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return `<img src="${base}.jpg" alt="">`;
+  return `<video muted autoplay loop playsinline disablepictureinpicture poster="${base}.jpg" src="${base}.mp4"></video>`;
+}
+function portalUnlocked(){return riftStage()>=4;}
 function riftCover(){
   return portalUnlocked()&&PORTAL_ALBUM.cover
     ? `<img src="${esc(PORTAL_ALBUM.cover)}" alt="" onerror="this.remove()">`
     : "";
 }
-function portalPage(){
+const PORTAL_ROWS = [
+  ["Kew Äon Darkness, Blood-tide riseth", ["lija","someone"], "new-era-01", "1:52", "audio/new-era/01.mp3"],
+  ["Танцуй Под Порно", ["aki","someone"], "new-era-02", "1:44", "audio/new-era/02.mp3"],
+  ["I Believe in Him", ["lija","someone"], "new-era-03", "1:52", "audio/new-era/03.mp3"],
+  ["Anticupid / Era New", ["lija","someone"], "new-era-04", "2:14", "audio/new-era/04.mp3"],
+  ["Rezina", ["aki","someone"], "new-era-05", "2:24", "audio/new-era/05.mp3"],
+  ["Засосы 2", ["lija","aki","someone"], "new-era-06", "1:57", "audio/new-era/06.mp3"],
+  ["Шалава", ["aki","someone"], "new-era-07", "1:53", "audio/new-era/07.mp3"],
+  ["Convolutions", ["lija","someone"], "auto-lija-convolutions"],
+  ["Не Ощущаю", ["aki","someone"], "new-era-09", "1:57", "audio/new-era/09.mp3"],
+  ["Drama", ["lija","someone"], "new-era-10", "1:54", "audio/new-era/10.mp3"],
+  ["Donald Belfort", ["aki","someone"], "new-era-11", "1:36", "audio/new-era/11.mp3"],
+  ["Poison", ["lija","aki","someone"], "new-era-12", "2:17", "audio/new-era/12.mp3"],
+  ["Selfharm", ["lija","someone"], "new-era-13", "2:31", "audio/new-era/13.mp3"],
+  ["Leave it as it is", ["lija","someone"], "new-era-14", "1:32", "audio/new-era/14.mp3"],
+  ["Балкон", ["aki","someone"], "new-era-15", "1:57", "audio/new-era/15.mp3"],
+  ["We’re Still Trying", ["lija","aki","someone"], "new-era-16", "2:36", "audio/new-era/16.mp3"]
+];
+// Until portalEnd the album is available only through the portal.
+const PORTAL_TRACKS=PORTAL_ROWS.map(([title,artists,id,dur,audio],index)=>{
+  const single=id&&!audio?tById(id):null;
+  return {title,artists,id,n:index+1,release:PORTAL_ALBUM.id,
+    dur:dur||single?.dur||"",audio:audio||(single&&trackAudio(single))||""};
+});
+const portalTrack=id=>id&&PORTAL_TRACKS.find(t=>t.id===id);
+function trackLyrics(t,base=t.same?tById(t.same):null){
+  const L=window.LYRICS||{};
+  return L[t.id]||(base&&L[base.id])||t.lyrics||(base&&base.lyrics)||"";
+}
+function portalTracklist(){
+  const rows=PORTAL_TRACKS.map((track,i)=>{
+    const {title,artists,id}=track;
+    const ready=track&&trackAudio(track);
+    const words=id&&trackLyrics(track);
+    const label=`<span><strong>${esc(title)}</strong><small>${esc(names(artists))}</small></span>`;
+    const time=ready?'<span class="pt-time">'+esc(track.dur)+'</span>':"";
+    return `<li>
+      <span class="pt-number" aria-hidden="true">${String(i+1).padStart(2,"0")}</span>
+      <button type="button" class="d-play" ${ready?'data-play="'+esc(id)+'"':'disabled'}
+        aria-label="${ready?'Играть / пауза':'Аудио недоступно'} — ${esc(title)}">${ICON_PLAY}</button>
+      ${ready||words?`<a class="pt-link" href="#/portal/track/${esc(id)}">${label}${time}</a>`:label+time}
+    </li>`;
+  }).join("");
+  return `<section class="portal-tracks" aria-labelledby="pt-title">
+    <h2 id="pt-title">Треклист <span>${PORTAL_TRACKS.length} треков</span></h2>
+    <ol>${rows}</ol>
+  </section>`;
+}
+function isAlbumTrack(id){
+  return !!portalTrack(id);
+}
+function portalPage(id){
   if(!portalUnlocked())return home();
-  return {title:"Начинается новая эра",parent:"#/",accent:"#ed304f",amb:null,
-    html:`<section class="portal-realm"><div class="portal-space">
+  const song=isAlbumTrack(id)?trackPage(id,true):null;
+  return {title:song?song.title:"Начинается новая эра",parent:song?"#/portal":"#/",accent:"#ed304f",amb:null,
+    html:`<section class="portal-realm"><button type="button" class="city-motion" aria-pressed="false">Включить молнии</button><div class="portal-city" aria-hidden="true"><div class="city-sky"></div>
+      <svg viewBox="0 0 1254 1254" focusable="false">
+        <g class="city-bolt">
+          <path d="M892 20l15 7 11 13 13 7 5 10 16 11 -7 12 9 10 -6 15 3 12 -5 11 15 16 10 18 -4 10 5 14 -9 12 -24 7 -14 10 -13 -1 -23 12 -15 -3 -12 12 -22 5 -11 11"/>
+          <path d="M951 69l17 -7 12 -11 19 3 14 -16M972 186l14 18 19 9 6 14 19 12 16 19 10 29 13 9M913 214l-7 23 -16 18 1 11 -14 18 3 11 -8 19 24 6 17 21 14 27 17 6 9 21"/>
+        </g>
+        <g class="city-bolt">
+          <path d="M255 0l17 8 6 10 17 5 13 -1 13 13 12 1 15 21 20 7 7 8 13 -1 -1 12 5 10 -4 8 10 6 5 17 -13 14 -6 17 -7 9 4 9 -9 13 -12 19 -20 3 -18 13 -15 5 -13 17 -8 4 -12 20 -8 23 -14 8 -13 13 -12 1 -21 19 -28 10"/>
+          <path d="M403 124l16 9 12 13 12 -5 15 6 12 7 8 -8 14 13 20 14 26 3 17 13M376 181l4 14 -6 14 8 21 -9 18 -6 14 -11 11 -5 18 -22 21"/>
+        </g>
+        <g class="city-bolt">
+          <path d="M690 238l9 -12 15 -7 6 -10 8 -1 5 -14 8 -7 -3 -11 8 -8 -6 -11 5 -13"/>
+          <path d="M741 187l12 6 14 -2 9 7 13 2M746 168l9 -3 8 8 12 -2"/>
+        </g>
+      </svg>
+    </div><div class="portal-space">
+      ${song?`<div class="portal-song">
+        <a class="portal-back" href="#/portal">← К треклисту ${esc(PORTAL_ALBUM.title)}</a>
+        ${song.html}
+      </div>`:`
       <div class="portal-kicker">25.12.2026 // ДРУГАЯ СТОРОНА</div>
       <h1 class="portal-title">Начинается <span>новая эра</span></h1>
       <p class="portal-lead">С этого альбома начинается наша новая музыкальная эра.</p>
-      <div class="portal-card"><img class="portal-art" src="${esc(PORTAL_ALBUM.cover)}" alt="Обложка альбома ${esc(PORTAL_ALBUM.title)}" width="1280" height="1280">
+      <div class="portal-card"><img class="portal-art" src="${esc(PORTAL_ALBUM.cover)}" alt="Обложка альбома ${esc(PORTAL_ALBUM.title)}" width="1254" height="1254">
       <div><div class="portal-kicker">Глобальный релиз</div><h2>${esc(PORTAL_ALBUM.title)}</h2>
       <p>${esc(names(PORTAL_ALBUM.artists))}</p>
       <a class="portal-back" href="#/">← Вернуться в обычный мир</a>
-      ${PORTAL_PREVIEW?'<p class="portal-note">РЕЖИМ ПРЕДПРОСМОТРА · Этот макет не является выпущенным альбомом</p>':''}</div></div>
+      </div></div>
+      ${portalTracklist()}`}
     </div></section>`};
 }
+document.addEventListener("click",event=>{
+  const button=event.target.closest(".city-motion");
+  if(!button)return;
+  const on=button.closest(".portal-realm").classList.toggle("motion-on");
+  button.setAttribute("aria-pressed",String(on));
+  button.textContent=on?"Остановить молнии":"Включить молнии";
+});
 let portalEntering=false;
 function enterPortal(){
   if(!portalUnlocked()||portalAnimating)return;
@@ -1563,10 +1735,10 @@ function home(){
       </div></a>`}).join("");
   return {
     title:"", parent:"#/", accent:DEFAULT_ACC, amb:null, intro:true,
-    html:`<section class="stage"><h1 class="sr">${esc(SITE_NAME)}</h1><div class="rift-teaser" data-rift-stage="${PORTAL_PREVIEW?4:riftStage()}" role="${portalUnlocked()?"button":"img"}" ${portalUnlocked()?'tabindex="0"':''} aria-label="${portalUnlocked()?"Новый релиз. Войти в разлом":"Запечатанная красная аномалия, вход закрыт"}" title="${portalUnlocked()?"Нажми, чтобы войти":"Что-то скрывается по ту сторону…"}">
+    html:`<section class="stage"><h1 class="sr">${esc(SITE_NAME)}</h1>${rById(PORTAL_ALBUM.id)?"":`<div class="rift-teaser" data-rift-stage="${riftStage()}" role="${portalUnlocked()?"button":"img"}" ${portalUnlocked()?'tabindex="0"':''} aria-label="${portalUnlocked()?"Новый релиз. Войти в разлом":"Запечатанная красная аномалия, вход закрыт"}" title="${portalUnlocked()?"Нажми, чтобы войти":"Что-то скрывается по ту сторону…"}">
           <div class="rift-gradient" aria-hidden="true"></div>
           <svg class="rift-fractures" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true"><path class="rift-fracture crack-stage-1" d="M 555.8 111.8 L 589.6 109.9 L 623.5 116.0 L 657.2 109.3 L 691.0 113.9 L 724.8 114.2 L 758.6 111.2" style="--crack-delay:0.00s"/><path class="rift-fracture crack-stage-1 rift-branch" d="M 657.2 109.3 l -35 -13" style="--crack-delay:0.18s"/><path class="rift-fracture crack-stage-1" d="M 538.6 114.6 L 567.5 118.6 L 596.4 122.5 L 625.6 125.3 L 655.3 125.9 L 685.3 126.0 L 714.7 127.9 L 744.6 128.2" style="--crack-delay:0.11s"/><path class="rift-fracture crack-stage-1" d="M 540.5 119.3 L 560.0 121.1 L 580.1 122.2 L 599.9 123.6 L 615.9 130.3 L 631.1 138.0 L 651.0 139.3" style="--crack-delay:0.22s"/><path class="rift-fracture crack-stage-1" d="M 541.2 121.7 L 566.1 124.6 L 590.2 128.4 L 605.0 142.1 L 631.5 143.4 L 654.7 148.3" style="--crack-delay:0.33s"/><path class="rift-fracture crack-stage-1 rift-branch" d="M 605.0 142.1 l 17 22" style="--crack-delay:0.51s"/><path class="rift-fracture crack-stage-1" d="M 527.6 126.4 L 545.3 134.0 L 552.5 146.5 L 572.4 153.1 L 594.6 158.5 L 607.8 168.2" style="--crack-delay:0.44s"/><path class="rift-fracture crack-stage-1" d="M 522.2 130.1 L 531.4 141.6 L 551.4 149.9 L 567.9 159.3 L 572.7 172.2 L 586.5 182.3" style="--crack-delay:0.55s"/><path class="rift-fracture crack-stage-1" d="M 503.4 131.0 L 507.2 137.5 L 501.0 144.5 L 504.7 151.0 L 507.1 157.6 L 513.1 164.0 L 513.7 170.7 L 511.6 177.4" style="--crack-delay:0.66s"/><path class="rift-fracture crack-stage-1 rift-branch" d="M 504.7 151.0 l 16 -20" style="--crack-delay:0.84s"/><path class="rift-fracture crack-stage-2" d="M 500.7 131.3 L 505.8 143.1 L 497.7 155.0 L 500.4 166.8 L 499.2 178.7 L 503.0 190.5 L 503.2 202.3" style="--crack-delay:0.00s"/><path class="rift-fracture crack-stage-2" d="M 488.0 128.9 L 476.6 144.3 L 471.1 160.7 L 455.8 175.3 L 441.3 190.1 L 433.3 206.1" style="--crack-delay:0.11s"/><path class="rift-fracture crack-stage-2" d="M 474.6 130.0 L 459.4 141.6 L 444.1 153.1 L 431.5 165.5 L 408.7 174.3 L 400.8 188.4 L 382.2 198.7 L 363.3 208.9" style="--crack-delay:0.22s"/><path class="rift-fracture crack-stage-2 rift-branch" d="M 431.5 165.5 l -34 -8" style="--crack-delay:0.40s"/><path class="rift-fracture crack-stage-2" d="M 470.8 122.1 L 448.5 130.1 L 428.8 140.0 L 407.9 149.0 L 374.7 149.3 L 361.4 163.7 L 334.4 168.4 L 312.7 176.9" style="--crack-delay:0.33s"/><path class="rift-fracture crack-stage-2" d="M 454.1 123.8 L 434.8 127.8 L 421.5 137.4 L 394.2 133.7 L 380.6 143.1 L 361.4 147.2 L 345.4 154.3 L 325.0 157.1" style="--crack-delay:0.44s"/><path class="rift-fracture crack-stage-2" d="M 448.8 119.0 L 409.2 127.1 L 367.1 130.9 L 323.6 132.1 L 284.3 140.6 L 243.8 147.2" style="--crack-delay:0.55s"/><path class="rift-fracture crack-stage-2 rift-branch" d="M 323.6 132.1 l -34 7" style="--crack-delay:0.73s"/><path class="rift-fracture crack-stage-2" d="M 457.1 113.8 L 420.2 113.1 L 383.5 112.9 L 348.8 124.4 L 310.7 116.5 L 275.0 122.6 L 238.4 122.9" style="--crack-delay:0.66s"/><path class="rift-fracture crack-stage-3" d="M 455.0 110.2 L 431.4 109.5 L 407.4 111.7 L 384.1 109.6 L 360.9 106.6 L 337.6 104.3 L 313.8 104.7" style="--crack-delay:0.00s"/><path class="rift-fracture crack-stage-3" d="M 459.1 104.9 L 420.0 100.0 L 383.8 91.2 L 342.9 89.1 L 304.5 83.3 L 272.9 67.7 L 232.3 65.2 L 194.1 59.0" style="--crack-delay:0.11s"/><path class="rift-fracture crack-stage-3 rift-branch" d="M 342.9 89.1 l 33 0" style="--crack-delay:0.29s"/><path class="rift-fracture crack-stage-3" d="M 459.7 102.1 L 423.4 94.8 L 388.8 85.7 L 355.0 76.0 L 320.3 67.1 L 284.7 59.0" style="--crack-delay:0.22s"/><path class="rift-fracture crack-stage-3" d="M 471.9 99.1 L 460.5 92.3 L 447.4 86.4 L 434.1 80.7 L 412.8 79.2 L 409.1 68.3 L 394.2 63.4 L 381.4 57.4" style="--crack-delay:0.33s"/><path class="rift-fracture crack-stage-3" d="M 482.3 96.8 L 476.8 87.2 L 470.2 77.8 L 452.6 71.7 L 445.3 62.5 L 432.6 55.0 L 423.5 46.4" style="--crack-delay:0.44s"/><path class="rift-fracture crack-stage-3 rift-branch" d="M 452.6 71.7 l 19 16" style="--crack-delay:0.62s"/><path class="rift-fracture crack-stage-3" d="M 488.0 94.2 L 480.8 74.7 L 471.6 55.6 L 451.2 38.2 L 434.1 20.4 L 425.2 1.2" style="--crack-delay:0.55s"/><path class="rift-fracture crack-stage-3" d="M 503.8 93.6 L 508.1 78.5 L 502.0 62.9 L 519.7 48.5 L 518.0 33.1 L 519.6 17.9" style="--crack-delay:0.66s"/><path class="rift-fracture crack-stage-4" d="M 513.5 91.4 L 523.5 82.2 L 528.5 72.0 L 526.1 60.7 L 535.3 51.3 L 539.5 41.0 L 555.9 32.8 L 558.7 22.3" style="--crack-delay:0.00s"/><path class="rift-fracture crack-stage-4 rift-branch" d="M 526.1 60.7 l 27 2" style="--crack-delay:0.18s"/><path class="rift-fracture crack-stage-4" d="M 524.7 94.6 L 536.4 82.2 L 559.7 74.0 L 571.9 61.8 L 583.7 49.4 L 602.6 39.6" style="--crack-delay:0.11s"/><path class="rift-fracture crack-stage-4" d="M 524.5 99.1 L 556.5 78.1 L 603.8 64.4 L 637.5 44.3 L 669.9 23.6 L 705.1 4.2" style="--crack-delay:0.22s"/><path class="rift-fracture crack-stage-4" d="M 548.2 100.4 L 590.2 93.6 L 624.4 78.8 L 666.8 72.4 L 705.1 61.9 L 745.0 52.9" style="--crack-delay:0.33s"/><path class="rift-fracture crack-stage-4 rift-branch" d="M 666.8 72.4 l -26 0" style="--crack-delay:0.51s"/><path class="rift-fracture crack-stage-4" d="M 535.6 104.3 L 559.1 97.5 L 589.2 98.2 L 606.5 84.2 L 634.6 82.7 L 657.4 75.0 L 684.4 72.2" style="--crack-delay:0.44s"/><path class="rift-fracture crack-stage-4" d="M 539.7 108.3 L 592.6 106.6 L 642.4 96.5 L 692.8 87.9 L 747.9 92.2 L 799.4 86.7 L 850.4 79.8" style="--crack-delay:0.55s"/></svg>
-          <div class="rift-core"><svg class="rift-svg" viewBox="0 0 180 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <div class="rift-core"><div class="rift-scarlet" aria-hidden="true">${scarletRift(riftStage())}</div><svg class="rift-svg" viewBox="0 0 180 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <defs>
               <radialGradient id="riftAbyss" cx="52%" cy="50%" r="64%"><stop offset="0%" stop-color="#010003"/><stop offset="58%" stop-color="#080005"/><stop offset="82%" stop-color="#33000b"/><stop offset="100%" stop-color="#a40c20"/></radialGradient>
               <linearGradient id="riftRim" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#200007"/><stop offset="37%" stop-color="#b20d23"/><stop offset="62%" stop-color="#51040f"/><stop offset="100%" stop-color="#ff293e"/></linearGradient>
@@ -1579,12 +1751,12 @@ function home(){
             <path class="rift-shards" d="M53 22 45 13 37 12 M121 27 132 16 138 15 M151 50 165 45 M28 86 16 93 M63 108 57 120 M117 107 123 120"/>
             <g class="rift-particles"><circle cx="36" cy="36" r="1.5"/><circle cx="142" cy="23" r="1.1"/><circle cx="162" cy="78" r="1.3"/><circle cx="32" cy="97" r="1.6"/><circle cx="118" cy="115" r="1"/><circle cx="62" cy="17" r="1.2"/></g>
             <circle class="rift-ember" cx="45" cy="28" r="1.4"/><circle class="rift-ember" cx="152" cy="34" r="1"/><circle class="rift-ember" cx="24" cy="102" r="1.2"/><circle class="rift-ember" cx="143" cy="105" r="1.5"/>
-          </svg><div class="rift-release-art" aria-hidden="true">${riftCover()}</div></div>
+          </svg><div class="rift-release-art scarlet-cover" aria-hidden="true">${riftCover()}</div></div>
           <div class="rift-orbits" aria-hidden="true"><i class="orbit-dot" style="--start:0deg;--radius:65px;--speed:1.10s;--delay:-0.00s;--sz:2px"></i><i class="orbit-dot" style="--start:20deg;--radius:74px;--speed:1.38s;--delay:-0.19s;--sz:3px"></i><i class="orbit-dot" style="--start:40deg;--radius:83px;--speed:1.66s;--delay:-0.38s;--sz:4px"></i><i class="orbit-dot" style="--start:60deg;--radius:92px;--speed:1.94s;--delay:-0.57s;--sz:2px"></i><i class="orbit-dot" style="--start:80deg;--radius:65px;--speed:2.22s;--delay:-0.76s;--sz:3px"></i><i class="orbit-dot" style="--start:100deg;--radius:74px;--speed:1.10s;--delay:-0.95s;--sz:4px"></i><i class="orbit-dot" style="--start:120deg;--radius:83px;--speed:1.38s;--delay:-1.14s;--sz:2px"></i><i class="orbit-dot" style="--start:140deg;--radius:92px;--speed:1.66s;--delay:-1.33s;--sz:3px"></i><i class="orbit-dot" style="--start:160deg;--radius:65px;--speed:1.94s;--delay:-1.52s;--sz:4px"></i><i class="orbit-dot" style="--start:180deg;--radius:74px;--speed:2.22s;--delay:-0.00s;--sz:2px"></i><i class="orbit-dot" style="--start:200deg;--radius:83px;--speed:1.10s;--delay:-0.19s;--sz:3px"></i><i class="orbit-dot" style="--start:220deg;--radius:92px;--speed:1.38s;--delay:-0.38s;--sz:4px"></i><i class="orbit-dot" style="--start:240deg;--radius:65px;--speed:1.66s;--delay:-0.57s;--sz:2px"></i><i class="orbit-dot" style="--start:260deg;--radius:74px;--speed:1.94s;--delay:-0.76s;--sz:3px"></i><i class="orbit-dot" style="--start:280deg;--radius:83px;--speed:2.22s;--delay:-0.95s;--sz:4px"></i><i class="orbit-dot" style="--start:300deg;--radius:92px;--speed:1.10s;--delay:-1.14s;--sz:2px"></i><i class="orbit-dot" style="--start:320deg;--radius:65px;--speed:1.38s;--delay:-1.33s;--sz:3px"></i><i class="orbit-dot" style="--start:340deg;--radius:74px;--speed:1.66s;--delay:-1.52s;--sz:4px"></i></div>
           <div class="rift-spark-field" aria-hidden="true"></div>
           <div class="rift-caption" aria-hidden="true"><span class="rift-release-label">Новый релиз</span>
           <span class="rift-seal">${portalUnlocked()?"ВОЙТИ В РАЗЛОМ":"НЕ ОТКРЫВАТЬ"}</span></div>
-        </div><div class="panels">${panels}</div></section>${latestReleaseBanner()}
+        </div>`}<div class="panels">${panels}</div></section>${latestReleaseBanner()}
       <div class="sec-head"><h2>Дорожка релизов</h2>
         <div class="ctl"><button id="rPrev" aria-label="Назад по дорожке"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button id="rNext" aria-label="Вперёд по дорожке"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
@@ -1673,12 +1845,11 @@ function trackLinks(t){
     b?clean(K.releases[b.release]):{}, b?clean(K.tracks[b.id]):{},
     clean(K.releases[t.release]), clean(K.tracks[t.id]));
 }
-function trackPage(id){
-  const t=tById(id); if(!t) return notFound();
-  const r=rById(t.release);
-  const L=window.LYRICS||{};
+function trackPage(id,inPortal=false){
+  const t=inPortal?portalTrack(id):tById(id); if(!t) return notFound();
+  const r=inPortal?{...PORTAL_ALBUM,artist:t.artists[0],with:t.artists.slice(1)}:rById(t.release);
   const base=t.same?tById(t.same):null;
-  const ly=L[t.id]||(base&&L[base.id])||t.lyrics||(base&&base.lyrics)||"";
+  const ly=trackLyrics(t,base);
   const aud=trackAudio(t);
   const dur=t.dur||(base&&base.dur)||"";
   const sg=TRACKS.filter(x=>x.same===t.id).map(x=>`<a href="#/track/${x.id}">${esc(rById(x.release).title)}</a>`);
@@ -1687,11 +1858,11 @@ function trackPage(id){
   const single=r.type==="single";
   return {
     title:t.title, parent: single?"#/artist/"+r.artist+(r.official?"":"/unofficial"):"#/release/"+r.id, accent:accOf(r.artist), amb:r.cover||null,
-    html:`<section class="t-page"><div class="t-art">${cover(r,{named:true})}</div>
+    html:`<section class="t-page"><div class="t-art">${cover(r,{named:true,eager:inPortal})}</div>
       <div><span class="chip">${TYPE[r.type]}${r.official?"":" · неофициальный"}</span>
         <h1>${esc(t.title)}</h1>
         <p class="credits">${credits(trackArtists(t))}${prod(r)}</p>
-        <p class="meta">${single?"":`Из альбома <a href="#/release/${r.id}">${esc(r.title)}</a> · `}${fmt(r.date)}${dur?" · "+esc(dur):""}</p>
+        <p class="meta">${single?"":`Из альбома <a href="${inPortal?"#/portal":"#/release/"+r.id}">${esc(r.title)}</a> · `}${fmt(r.date)}${dur?" · "+esc(dur):""}</p>
         ${notes}
         <button class="btn" data-play="${t.id}" ${aud?"":"disabled"}>${ICON_PLAY}${aud?"Слушать":"Аудио скоро"}</button>
         ${platLinks(trackLinks(t),names([r.artist])+" "+cleanQ(t.title),r.official&&!r.directLinksOnly)}
@@ -1759,7 +1930,14 @@ function route(){
     }
   }
   if(!p.length) return home();
-  if(p[0]==="portal") return portalPage();
+  if(p[0]==="portal"){
+    const song=p[1]==="track"?portalTrack(p[2]):null;
+    if(!rById(PORTAL_ALBUM.id))return portalPage(song?.id);
+    const target=song?"#/track/"+albumTrackId(song):"#/release/"+PORTAL_ALBUM.id;
+    history.replaceState(null,"",target);
+    stack[stack.length-1]=target;
+    return song?trackPage(albumTrackId(song)):releasePage(PORTAL_ALBUM.id);
+  }
   if(p[0]==="artist") return artistPage(p[1],p[2]);
   if(p[0]==="release") return releasePage(p[1]);
   if(p[0]==="track") return trackPage(p[1]);
@@ -1870,26 +2048,27 @@ updateVolumeUI();
 let cur=null, queue=[], qi=-1;
 const dock=$("#dock");
 function showDock(t){
-  const r=rById(t.release);
-  $("#dTitle").textContent=t.title; $("#dTitle").href="#/track/"+t.id;
+  const r=t.release===PORTAL_ALBUM.id?PORTAL_ALBUM:rById(t.release);
+  $("#dTitle").textContent=t.title;
   $("#dWho").textContent=names(trackArtists(t));
-  const c=$("#dCover"); c.href="#/track/"+t.id;
+  const c=$("#dCover");
   const art=r.cover?`url('${r.cover}')`:grad(relHue(r));
   c.style.backgroundImage=art;
   $("#mobilePlayerOpen").style.backgroundImage=art;
   dock.classList.add("on"); document.body.classList.add("has-dock");
 }
 function loadTrack(t){ cur=t; audio.src=trackAudio(t); audio.play().catch(err=>{ console.warn("Не удалось воспроизвести MP3:", audio.src, err); }); showDock(t); renderMobilePlayer(); syncProgress(); syncUI(); }
-function playTrack(id){
-  const t=tById(id); if(!t||!trackAudio(t)) return;
-  if(cur&&cur.id===id){ audio.paused?audio.play():audio.pause(); return; }
-  queue=TRACKS.filter(x=>x.release===t.release).sort((a,b)=>a.n-b.n).filter(trackAudio);
+function playTrack(id,inPortal=false){
+  inPortal=inPortal&&portalUnlocked();
+  const t=inPortal?portalTrack(id):tById(id); if(!t||!trackAudio(t)) return;
+  if(cur&&cur.id===id&&cur.release===t.release){ audio.paused?audio.play():audio.pause(); return; }
+  queue=inPortal?PORTAL_TRACKS.filter(trackAudio):TRACKS.filter(x=>x.release===t.release).sort((a,b)=>a.n-b.n).filter(trackAudio);
   qi=queue.findIndex(x=>x.id===id); loadTrack(t);
 }
 function step(d){ const n=qi+d; if(n>=0&&n<queue.length){ qi=n; loadTrack(queue[n]); } }
 document.addEventListener("click",e=>{
   const p=e.target.closest&&e.target.closest("[data-play]");
-  if(p){ e.preventDefault(); playTrack(p.dataset.play); return; }
+  if(p){ e.preventDefault(); playTrack(p.dataset.play,!!p.closest(".portal-realm")||!!p.closest("#mobileQueue")&&cur?.release===PORTAL_ALBUM.id); return; }
   const pr=e.target.closest&&e.target.closest("[data-playrel]");
   if(pr&&!pr.disabled){
     e.preventDefault();
@@ -1921,6 +2100,11 @@ audio.addEventListener("error",()=>{if(cur) console.error("Не удалось �
 audio.addEventListener("play",syncUI); audio.addEventListener("pause",syncUI);
 audio.addEventListener("ended",()=>{ if(qi<queue.length-1) step(1); else syncUI(); });
 function syncUI(){
+  if(cur){
+    const inAlbum=!rById(PORTAL_ALBUM.id)&&(cur.release===PORTAL_ALBUM.id||(document.body.classList.contains("portal-world")&&isAlbumTrack(cur.id)));
+    const href=(inAlbum?"#/portal/track/":"#/track/")+cur.id;
+    $("#dTitle").href=$("#dCover").href=$("#mobilePlayerTitle").href=href;
+  }
   const playing=!!cur&&!audio.paused;
   $("#dPlay").classList.toggle("playing",playing);
   $("#mobilePlay").classList.toggle("playing",playing);
@@ -1948,12 +2132,11 @@ mobileSeek.addEventListener("input",()=>{
 function renderMobilePlayer(){
   const title=$("#mobilePlayerTitle");
   title.textContent=cur.title;
-  title.href="#/track/"+cur.id;
   $("#mobilePlayerWho").textContent=$("#dWho").textContent;
   $("#mobilePlayerArt").style.backgroundImage=$("#dCover").style.backgroundImage;
   $("#mobileNext").disabled=qi>=queue.length-1;
   $("#mobileQueue").innerHTML=queue.map((track,index)=>
-    `<li><button type="button" data-play="${esc(track.id)}" aria-current="${track.id===cur.id}">${index+1}. ${esc(track.title)}</button></li>`
+    `<li><button type="button" data-play="${esc(track.id)}" aria-current="${track.id===cur.id}">${track.release===PORTAL_ALBUM.id?track.n:index+1}. ${esc(track.title)}</button></li>`
   ).join("");
 }
 
@@ -2043,20 +2226,48 @@ $("#catalogResults").addEventListener("click",event=>{if(event.target.closest("a
 // Midnight in Moscow, independent of the listener's time zone.
 const newEraStart=Date.parse("2026-12-18T00:00:00+03:00");
 const newEraEnd=newEraStart+7*86400000;
+// A shared single needs a distinct album row but keeps its original audio and lyrics.
+function albumTrackId(t){
+  return t.id==="auto-lija-convolutions"?"new-era-08":t.id;
+}
+function addPortalAlbum(){
+  const [artist,...guests]=PORTAL_ALBUM.artists;
+  RELEASES.unshift({...PORTAL_ALBUM,artist,with:guests,count:PORTAL_TRACKS.length});
+  const tracks=PORTAL_TRACKS.map(t=>({...t,id:albumTrackId(t),lyrics:trackLyrics(t)}));
+  TRACKS.unshift(...tracks);
+  if(cur?.release===PORTAL_ALBUM.id){
+    queue=tracks.filter(trackAudio);
+    qi=queue.findIndex(t=>t.n===cur.n);
+    cur=queue[qi];
+    renderMobilePlayer();
+  }
+}
 let newEraTimer;
 function syncNewEra(){
   clearTimeout(newEraTimer);
   const now=Date.now();
+  let changed=false;
   if(now>=newEraStart && !rById("lija-new-era")){
     RELEASES.unshift({id:"lija-new-era",artist:"lija",with:["someone"],title:"NEW ERA",type:"single",date:"2026-12-18",publishAt:newEraStart,cover:"images/new-era.jpg",count:1,highlight:false,official:true,directLinksOnly:true});
     TRACKS.unshift({id:"auto-lija-new-era",release:"lija-new-era",n:1,title:"NEW ERA",dur:"1:36",audio:"audio/new-era.mp3",lyrics:""});
+    changed=true;
+  }
+  if(now>=portalEnd && !rById(PORTAL_ALBUM.id)){
+    addPortalAlbum();
+    changed=true;
+  }
+  if(changed){
     catalogGroups=buildCatalog();
     if(catalogDialog.open)renderCatalog();
     if(!firstPaint)go();
   }else if(now>=newEraEnd && app.querySelector('.new-release[href="#/release/lija-new-era"]')){
     go();
   }
-  const next=now<newEraStart?newEraStart:newEraEnd;
+  if(now>=albumStart && now<portalEnd && !firstPaint){
+    syncRiftStage();
+    if(location.hash.startsWith("#/portal")&&!document.body.classList.contains("portal-world")&&!portalAnimating)go();
+  }
+  const next=[newEraStart,albumStart,portalEnd].find(time=>time>now);
   if(now<next)newEraTimer=setTimeout(syncNewEra,Math.min(next-Date.now(),2147483647));
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncNewEra()});
