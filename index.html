@@ -866,7 +866,7 @@ body.portal-suction-exit #app,body.portal-suction-exit #hdr,body.portal-suction-
   <section class="mobile-queue"><h3>Очередь релиза</h3><ol id="mobileQueue"></ol></section>
 </dialog>
 
-<script src="lyrics.js?v=20261225-9"></script>
+<script src="lyrics.js?v=20261228"></script>
 <script src="Links.js?v=20261127-2"></script>
 <script>
 /* =====================================================================
@@ -913,6 +913,7 @@ const RELEASES = [
   {id:"lija-wings", artist:"lija", with:["someone"], title:"Wings", type:"single", date:"2026-11-27", cover:"images/wings.jpg", count:1, highlight:false, official:true, directLinksOnly:true},
   {id:"lija-llb-gang", artist:"lija", with:["someone"], title:"LLB GANG", type:"single", date:"2026-11-27", cover:"images/llb-gang.jpg", count:1, highlight:false, official:true, directLinksOnly:true},
   {id:"aki-dm", artist:"aki", title:"DIFFERENT MOODS", type:"ep", date:"2026-11-19", cover:"images/aki-different-moods.jpg", count:3, highlight:false, official:false},
+  {id:"lija-first-word", artist:"lija", title:"До первого слова", type:"single", date:"2026-12-28", cover:"images/lija-first-word.png", count:1, highlight:false, official:false},
   {id:"aki-myaso", artist:"aki", producer:"someone", title:"MЯSO", type:"single", date:"2026-11-22", cover:"images/aki-myaso.jpg", count:1, highlight:false, official:false},
   {id:"lija-bm252", artist:"lija", title:"BM25-2", type:"album", date:"2025-12-11", cover:"images/bm25-2.jpg", count:15, highlight:false, official:false},
   {id:"lija-frgp", artist:"lija", title:"F*ck Rap, Go Pop (FRGP)", type:"album", date:"2026-02-05", cover:"images/frgp.jpg", count:7, highlight:false, official:false},
@@ -929,6 +930,7 @@ const TRACKS = [
   {id:"aki-dm-01", release:"aki-dm", n:1, title:"ministrerstwo dripchik", dur:"", audio:"", lyrics:""},
   {id:"aki-dm-02", release:"aki-dm", n:2, title:"prime", dur:"", audio:"", lyrics:""},
   {id:"aki-dm-03", release:"aki-dm", n:3, title:"pozitive vibe", dur:"", audio:"", lyrics:""},
+  {id:"lija-first-word-01", release:"lija-first-word", n:1, title:"До первого слова", dur:"2:47", audio:"", lyrics:""},
   {id:"aki-myaso-01", release:"aki-myaso", n:1, title:"MЯSO", dur:"1:55", audio:"", lyrics:""},
   {id:"lija-frgp-01", release:"lija-frgp", n:1, title:"FRGP INTRO", dur:"1:50", audio:"", lyrics:""},
   {id:"lija-frgp-02", release:"lija-frgp", n:2, title:"Забей", dur:"3:06", audio:"", lyrics:""},
@@ -1241,6 +1243,7 @@ const UNOFFICIAL_AUDIO = {
 "aki-dm-01": "audio/unofficial/aki-dm-01.mp3",
   "aki-dm-02": "audio/unofficial/aki-dm-02.mp3",
   "aki-dm-03": "audio/unofficial/aki-dm-03.mp3",
+  "lija-first-word-01": "audio/unofficial/lija-first-word.mp3",
   "aki-myaso-01": "audio/unofficial/aki-myaso.mp3"
 };
 TRACKS.forEach(t=>{if(UNOFFICIAL_AUDIO[t.id]) t.audio=UNOFFICIAL_AUDIO[t.id];});
